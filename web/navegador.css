@@ -1,0 +1,302 @@
+/* Estilos adicionales de la versión para navegador (index.html en la raíz). */
+.library-row .remove-one{color:#5f6b7f;font-size:13px;margin-left:4px}
+.library-row .remove-one:hover{color:#ad483d}
+.library-row .track-info small{overflow-wrap:anywhere}
+
+/* ---------- Espectáculo: luces, disco vivo, sorteo y celebración ---------- */
+.app-shell{position:relative;z-index:1}
+.ambient{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.ambient i{position:absolute;width:70vmax;height:70vmax;border-radius:50%;opacity:.55;transition:opacity 1.6s ease;will-change:transform}
+.ambient i:nth-child(1){left:-28vmax;top:-34vmax;background:radial-gradient(circle,rgba(203,243,107,.17),transparent 62%);animation:drift-a 26s ease-in-out infinite alternate}
+.ambient i:nth-child(2){right:-32vmax;top:8vmax;background:radial-gradient(circle,rgba(107,139,245,.2),transparent 62%);animation:drift-b 31s ease-in-out infinite alternate}
+.ambient i:nth-child(3){left:18vmax;bottom:-44vmax;background:radial-gradient(circle,rgba(255,126,182,.11),transparent 62%);animation:drift-c 37s ease-in-out infinite alternate}
+body.is-playing .ambient i,body.revealing .ambient i{opacity:1}
+@keyframes drift-a{to{transform:translate(20vmax,16vmax) scale(1.15)}}
+@keyframes drift-b{to{transform:translate(-18vmax,12vmax) scale(.9)}}
+@keyframes drift-c{to{transform:translate(-14vmax,-18vmax) scale(1.2)}}
+
+.stage{background:radial-gradient(ellipse at 50% 25%,rgba(38,54,78,.94) 0%,rgba(26,38,57,.92) 42%,rgba(24,34,52,.94) 80%);transition:border-color 1s,box-shadow 1s}
+body.is-playing .stage{border-color:#3e5540;box-shadow:0 0 80px -30px rgba(203,243,107,.45)}
+
+/* Disco: la etiqueta gira a 33 rpm y el número se mantiene derecho. */
+.disc-wrap{--disc:196px}
+.vinyl{z-index:2}
+.disc-label{animation:label-spin 1.8s linear infinite;animation-play-state:paused}
+.disc-label strong{animation:label-spin 1.8s linear infinite reverse;animation-play-state:paused}
+body.is-playing .disc-label,body.is-playing .disc-label strong,body.revealing .disc-label,body.revealing .disc-label strong{animation-play-state:running}
+body.is-playing .vinyl:before{animation:none}
+@keyframes label-spin{to{transform:rotate(360deg)}}
+.vinyl.pop{animation:disc-pop .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes disc-pop{0%{transform:scale(1)}35%{transform:scale(1.09)}100%{transform:scale(1)}}
+.disc-glow{position:absolute;left:50%;top:50%;width:calc(var(--disc)*1.35);height:calc(var(--disc)*1.35);margin:calc(var(--disc)*-.675) 0 0 calc(var(--disc)*-.675);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(203,243,107,.55),rgba(203,243,107,.12) 45%,transparent 68%);opacity:calc(.08 + .75*var(--energy,0));transform:scale(calc(.85 + .4*var(--energy,0)));z-index:0}
+.viz{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.reveal-ring{position:absolute;inset:-4px;border-radius:50%;border:3px solid var(--lime);opacity:0;pointer-events:none}
+.reveal-ring.go{animation:ring-out .9s cubic-bezier(.1,.7,.3,1)}
+@keyframes ring-out{0%{opacity:1;transform:scale(.7)}100%{opacity:0;transform:scale(1.75)}}
+.music-spark.pop{animation:spark-pop .8s cubic-bezier(.2,1.5,.4,1)}
+@keyframes spark-pop{0%{transform:scale(1) rotate(0)}40%{transform:scale(2.2) rotate(90deg);filter:drop-shadow(0 0 8px var(--lime))}100%{transform:scale(1) rotate(180deg)}}
+
+/* Brazo del tocadiscos: se apoya en el disco mientras suena. */
+.tonearm{position:absolute;top:-10px;right:-8px;width:43%;height:auto;overflow:visible;pointer-events:none;z-index:3;filter:drop-shadow(0 6px 8px rgba(5,10,20,.55))}
+.tonearm .ta-base{fill:#243146;stroke:#46536a;stroke-width:2}
+.tonearm .ta-pivot{fill:#cfd8e6;stroke:#8f9db3;stroke-width:2}
+.tonearm .ta-weight{fill:#9aa8be}
+.tonearm .ta-rod{fill:none;stroke:#d7dfeb;stroke-width:4.5;stroke-linecap:round}
+.tonearm .ta-head{fill:#cbf36b;stroke:#9cc24a;stroke-width:1.5;stroke-linejoin:round}
+.tonearm .ta-arm{transform-box:view-box;transform-origin:100px 18px;transform:rotate(-24deg);transition:transform 1s cubic-bezier(.3,1.25,.5,1)}
+body.is-playing .tonearm .ta-arm,body.revealing .tonearm .ta-arm{transform:rotate(0deg)}
+
+/* Sorteo: números que giran y título que aparece letra a letra. */
+body.revealing #disc-number{color:#3a5a1e;text-shadow:0 0 12px rgba(255,255,255,.6)}
+#song-title.teaser,#song-artist.teaser{animation:teaser 1s ease-in-out infinite alternate}
+#song-title.teaser{color:#c7d3e6}
+@keyframes teaser{from{opacity:.45}to{opacity:1}}
+#song-title .w{display:inline-block;white-space:nowrap}
+#song-title .ch{display:inline-block;animation:ch-in .6s cubic-bezier(.2,1.4,.4,1) both;animation-delay:calc(var(--i)*26ms)}
+@keyframes ch-in{from{opacity:0;transform:translateY(.55em) rotate(10deg) scale(.5);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+#song-artist.arrive{animation:artist-in .7s .35s ease-out both}
+@keyframes artist-in{from{opacity:0;transform:translateY(8px);letter-spacing:.2em}to{opacity:1;transform:none}}
+
+.button.lime.draw{position:relative;overflow:hidden}
+.button.lime.draw:not(:disabled):after{content:'';position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 1.5s infinite}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.game-stats strong.bump{animation:bump .55s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bump{40%{transform:scale(1.35);color:var(--lime)}}
+.history-row.enter{animation:row-in .7s cubic-bezier(.2,1.2,.4,1)}
+@keyframes row-in{0%{opacity:0;transform:translateX(40px) scale(.94);box-shadow:0 0 0 0 rgba(203,243,107,0)}50%{box-shadow:0 0 0 6px rgba(203,243,107,.45)}100%{opacity:1;transform:none;box-shadow:0 0 0 0 rgba(203,243,107,0)}}
+
+/* ¡Bingo! Sello, confeti y aviso cuando faltan canciones. */
+.verify-result{position:relative}
+.bingo-stamp{position:absolute;right:16px;top:12px;font-weight:900;font-size:30px;line-height:1.1;color:#4d7a20;border:4px solid currentColor;border-radius:12px;padding:2px 12px;letter-spacing:1px;transform:rotate(-11deg);opacity:.92;animation:stamp .6s cubic-bezier(.2,1.6,.4,1) both;pointer-events:none}
+@keyframes stamp{from{transform:rotate(-11deg) scale(3.2);opacity:0}to{transform:rotate(-11deg) scale(1);opacity:.92}}
+.verify-result.win h3{font-size:24px}
+.verify-result.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:20}
+
+.fullscreen-button{color:#aab5c8}
+@media(max-width:760px){.bingo-stamp{font-size:22px;right:10px}.fullscreen-button{display:none}.song-area .disc-wrap{margin-top:26px}}
+
+/* ---------- Comprobar por código: mini cartón con las líneas ---------- */
+.code-entry input{text-transform:uppercase;letter-spacing:1.5px;font-weight:700}
+.code-entry input::placeholder{text-transform:none;letter-spacing:0;font-weight:400}
+.code-entry .field-error a{color:inherit;font-weight:700}
+.or-divider{display:flex;align-items:center;gap:10px;color:#8692a6;font-size:12px;margin:4px 0 12px}
+.or-divider:before,.or-divider:after{content:'';flex:1;height:1px;background:#e1e6ee}
+.verify-modal:has(.verify-result:not([hidden]) .mini-card) :is(.or-divider,.number-entry:not(.code-entry),.verify-tracks),.verify-modal:has(.verify-result:not([hidden]) .mini-card)>.search{display:none}
+.verify-modal:has(.verify-result:not([hidden]) .mini-card) .verify-result{max-height:none}
+.mini-card{display:grid;gap:4px;margin:12px 0 4px}
+.mini-card.size-3{grid-template-columns:repeat(3,1fr)}.mini-card.size-4{grid-template-columns:repeat(4,1fr)}.mini-card.size-5{grid-template-columns:repeat(5,1fr)}
+.mc{background:#fff;border:1px solid #e1e6ee;border-radius:8px;padding:5px 6px;min-height:48px;display:flex;flex-direction:column;gap:2px;font-size:11px;line-height:1.2;overflow:hidden}
+.mc b{font-size:11px;color:#8a96aa;font-variant-numeric:tabular-nums}
+.mc span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:#2a3448;font-weight:600}
+.mc.on{background:#e3f2d3;border-color:#a6c878}.mc.on b{color:#4d7a20}
+.mc.win{background:#fff1c7;border-color:#e9b740;box-shadow:inset 0 0 0 1px #e9b740}
+.mc.free{align-items:center;justify-content:center;text-align:center}.mc.free b{font-size:15px;color:#d49a1f}
+.mc-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:10px 0 0!important;font-size:12px!important}
+.mc-legend span{display:inline-flex;align-items:center;gap:6px}
+.mc-legend i{width:13px;height:13px;border-radius:4px;border:1px solid #d5dce7;background:#fff}
+.mc-legend i.on{background:#e3f2d3;border-color:#a6c878}.mc-legend i.win{background:#fff1c7;border-color:#e9b740}
+.edition-switch{margin-left:auto;display:inline-flex;align-items:center;gap:7px;color:#8f9db3}.edition-switch svg{width:15px;height:15px}.edition-switch select{appearance:none;-webkit-appearance:none;background:rgba(255,255,255,.06) no-repeat right 9px center/10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23aab5c8' stroke-width='1.6'/%3E%3C/svg%3E");border:1px solid rgba(255,255,255,.12);border-radius:9px;color:#dfe6f2;font-size:12px;font-weight:700;padding:6px 28px 6px 11px;cursor:pointer}.edition-switch select:hover{border-color:color-mix(in srgb,var(--lime) 60%,transparent)}.edition-switch option{color:#172033;background:#fff}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.bottom-bar{gap:18px}
+
+/* ---------- Edición Navidad: dorado, rojo y verde, con nieve ---------- */
+.snow{position:absolute;inset:0;width:100%;height:100%}
+.tema-navidad{--bg:#0a1716;--lime:#f5c85a}
+.tema-navidad .stage{background:radial-gradient(ellipse at 50% 25%,rgba(31,66,56,.94) 0%,rgba(18,44,39,.92) 42%,rgba(13,31,30,.94) 80%);border-color:#28483f}
+.tema-navidad body.is-playing .stage{border-color:#6b5a2a;box-shadow:0 0 80px -30px rgba(245,200,90,.5)}
+.tema-navidad .button.lime{color:#3a2306}
+.tema-navidad .button.lime:hover{background:#ffd97a}
+.tema-navidad .disc-label{background:radial-gradient(circle at 35% 30%,#ef5b5f,#c3262c 70%);color:#fff4d6}
+.tema-navidad body.revealing #disc-number{color:#fff;text-shadow:0 0 14px rgba(255,220,140,.9)}
+.tema-navidad .disc-glow{background:radial-gradient(circle,rgba(245,200,90,.55),rgba(229,72,77,.16) 45%,transparent 68%)}
+.tema-navidad .tonearm .ta-head{fill:#f5c85a;stroke:#c99a2e}
+.tema-navidad .reveal-ring{border-color:#f5c85a}
+.tema-navidad .ambient i:nth-child(1){background:radial-gradient(circle,rgba(229,72,77,.2),transparent 62%)}
+.tema-navidad .ambient i:nth-child(2){background:radial-gradient(circle,rgba(47,158,107,.22),transparent 62%)}
+.tema-navidad .ambient i:nth-child(3){background:radial-gradient(circle,rgba(245,200,90,.14),transparent 62%)}
+.tema-navidad .history-row.enter{animation-name:row-in-gold}
+@keyframes row-in-gold{0%{opacity:0;transform:translateX(40px) scale(.94)}50%{box-shadow:0 0 0 6px rgba(245,200,90,.5)}100%{opacity:1;transform:none;box-shadow:0 0 0 0 rgba(245,200,90,0)}}
+.tema-navidad .bingo-stamp{color:#c3262c}
+.tema-navidad .brand-word span{position:relative}
+.tema-navidad .brand-word span:before{content:'';position:absolute;left:-7px;top:-21px;width:46px;height:33px;transform:rotate(-12deg);pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 46'%3E%3Cpath d='M7 35C12 15 27 3 44 5c9 1 14 9 12 19-6-6-13-6-16-2-4 6 5 11 11 13Z' fill='%23e5484d'/%3E%3Crect x='3' y='31' width='52' height='12' rx='6' fill='%23fff'/%3E%3Ccircle cx='56' cy='24' r='6.5' fill='%23fff'/%3E%3C/svg%3E")}
+@media(max-width:760px){.tema-navidad .brand-word span:before{left:-6px;top:-17px;width:37px;height:27px}.edition-switch{margin-left:0}.bottom-bar{flex-wrap:wrap}}
+
+/* ---------- Interfaz espectáculo: cristal oscuro, tablero, focos y modo TV ---------- */
+:root{--accent2:#6b8bf5;--glass:rgba(255,255,255,.06);--glass-line:rgba(255,255,255,.1)}
+.tema-navidad{--accent2:#e5484d}
+.brand-word{text-shadow:0 0 28px color-mix(in srgb,var(--lime) 35%,transparent)}
+.topbar .button.outline{background:var(--glass);border-color:var(--glass-line);backdrop-filter:blur(10px)}
+.topbar .button.outline:hover{background:rgba(255,255,255,.12)}
+.tv-button svg{width:20px;height:20px}
+
+/* Escenario: focos que barren cuando suena y borde de neón que gira */
+@property --spin{syntax:'<angle>';inherits:false;initial-value:0deg}
+.stage>:not(.beams){position:relative;z-index:1}
+.beams{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.beams i{position:absolute;top:-12%;width:42%;height:125%;transform-origin:50% 0;opacity:0;filter:blur(10px);transition:opacity 1.2s ease;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--lime) 38%,transparent),color-mix(in srgb,var(--lime) 8%,transparent) 55%,transparent 80%);
+  clip-path:polygon(44% 0,56% 0,100% 100%,0 100%)}
+.beams i:nth-child(1){left:-4%;animation:beam-a 9s ease-in-out infinite alternate}
+.beams i:nth-child(2){right:-4%;animation:beam-b 11s ease-in-out infinite alternate;background:linear-gradient(180deg,color-mix(in srgb,var(--accent2) 36%,transparent),color-mix(in srgb,var(--accent2) 8%,transparent) 55%,transparent 80%)}
+@keyframes beam-a{from{transform:rotate(-34deg)}to{transform:rotate(-8deg)}}
+@keyframes beam-b{from{transform:rotate(30deg)}to{transform:rotate(6deg)}}
+body.is-playing .beams i{opacity:.55}
+body.revealing .beams i{opacity:1;animation-duration:1.1s}
+.stage:after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1.5px;pointer-events:none;z-index:2;opacity:0;transition:opacity 1.2s;
+  background:conic-gradient(from var(--spin),transparent 0 55%,var(--lime) 72%,var(--accent2) 86%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+body.is-playing .stage:after,body.revealing .stage:after{opacity:1;animation:spin-border 5s linear infinite}
+body.revealing .stage:after{animation-duration:1.2s}
+@keyframes spin-border{to{--spin:360deg}}
+#song-title{text-shadow:0 0 36px color-mix(in srgb,var(--lime) 22%,transparent)}
+.game-stats strong{text-shadow:0 0 22px rgba(255,255,255,.12)}
+.game-stats div:first-child strong{text-shadow:0 0 22px color-mix(in srgb,var(--lime) 55%,transparent)}
+.button.lime.draw{box-shadow:0 12px 34px -12px var(--lime)}
+.button.lime.draw.invite{animation:invite 1.8s ease-in-out infinite}
+@keyframes invite{0%,100%{box-shadow:0 12px 34px -12px var(--lime),0 0 0 0 color-mix(in srgb,var(--lime) 55%,transparent)}60%{box-shadow:0 12px 34px -12px var(--lime),0 0 0 14px transparent}}
+
+/* Panel del registro en cristal oscuro */
+.history-panel{background:linear-gradient(180deg,rgba(255,255,255,.085),rgba(255,255,255,.035));border:1px solid var(--glass-line);color:#fff;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 30px 80px -40px rgba(0,0,0,.85),inset 0 1px 0 rgba(255,255,255,.08)}
+.history-heading .eyebrow{color:#9fb0c8}
+.history-heading h2 span{background:var(--lime);color:#14200f;box-shadow:0 0 18px color-mix(in srgb,var(--lime) 50%,transparent)}
+.history-panel .icon-button.light{color:#b6c3d6}
+.history-panel .icon-button.light:hover{background:#ffffff15}
+.history-panel .search{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.12);color:#8fa0b8}
+.history-panel .search input{color:#fff}
+.history-panel .search input::placeholder{color:#7f90a8}
+.history-panel .history-list{min-height:150px}
+.history-row{background:rgba(255,255,255,.045);border-color:rgba(255,255,255,.08)}
+.history-number{background:rgba(255,255,255,.08);color:#c9d4e5}
+.history-track small{color:#93a2b8}
+.history-meta{color:#8a99b0}
+.history-meta .heard-check{color:var(--lime)}
+.history-row.current{background:color-mix(in srgb,var(--lime) 13%,transparent);border-color:color-mix(in srgb,var(--lime) 60%,transparent);box-shadow:0 0 26px -10px var(--lime)}
+.history-row.current .history-number{background:var(--lime);color:#1a2410}
+.history-panel .empty-state{min-height:150px;padding:18px}
+.history-panel .empty-icon{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.2);color:#9fb0c8;width:54px;height:54px;margin-bottom:14px}
+.history-panel .empty-state p{color:#93a2b8}
+.history-panel .empty-dots i{background:rgba(255,255,255,.18)}.history-panel .empty-dots i:nth-child(2){background:var(--lime)}
+.history-panel .no-match{color:#93a2b8}
+.history-footer{border-top-color:var(--glass-line)}
+.history-footer>span{color:#8a99b0}
+.history-footer .button.dark{background:linear-gradient(100deg,var(--lime),color-mix(in srgb,var(--lime) 62%,#fff));color:#141c10;font-weight:800;box-shadow:0 14px 34px -14px var(--lime)}
+.history-footer .button.dark:hover{filter:brightness(1.06)}
+.tema-navidad .history-footer .button.dark{color:#3a2306}
+
+/* Tablero de las 50 canciones */
+.board{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:18px 0 8px}
+.cell{aspect-ratio:1;border-radius:9px;display:grid;place-items:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;color:#7d8ca4;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.07);transition:background .5s,color .5s,border-color .5s,box-shadow .5s;cursor:default;user-select:none}
+.cell.off{opacity:.38;border-style:dashed}
+.cell.on{background:color-mix(in srgb,var(--lime) 24%,transparent);border-color:color-mix(in srgb,var(--lime) 60%,transparent);color:#fff;text-shadow:0 0 10px var(--lime)}
+.cell.now{background:var(--lime);border-color:var(--lime);color:#1a2410;text-shadow:none;animation:now-pulse 1.5s ease-in-out infinite}
+.tema-navidad .cell.now{color:#3a2306}
+.cell.awaiting{background:rgba(255,255,255,.045)!important;border-color:rgba(255,255,255,.07)!important;color:#7d8ca4!important;box-shadow:none!important;text-shadow:none!important;animation:none!important}
+.cell.land{animation:land .75s cubic-bezier(.2,1.6,.4,1)}
+.cell.now.land{animation:land .75s cubic-bezier(.2,1.6,.4,1),now-pulse 1.5s ease-in-out .75s infinite}
+@keyframes now-pulse{0%,100%{box-shadow:0 0 6px var(--lime)}50%{box-shadow:0 0 22px var(--lime),0 0 0 3px color-mix(in srgb,var(--lime) 35%,transparent)}}
+@keyframes land{0%{transform:scale(.4);box-shadow:0 0 0 0 var(--lime)}45%{transform:scale(1.4);box-shadow:0 0 44px 12px var(--lime)}100%{transform:scale(1);box-shadow:0 0 6px var(--lime)}}
+.board-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0 0 16px;font-size:11px;color:#8a99b0}
+.board-legend span{display:inline-flex;align-items:center;gap:6px}
+.board-legend i{width:11px;height:11px;border-radius:3px;border:1px solid rgba(255,255,255,.2)}
+.board-legend .lg-on{background:color-mix(in srgb,var(--lime) 30%,transparent);border-color:var(--lime)}
+.board-legend .lg-now{background:var(--lime);border-color:var(--lime);box-shadow:0 0 8px var(--lime)}
+.board-legend .lg-off{border-style:dashed;opacity:.6}
+.flying-number{position:fixed;z-index:30;border-radius:50%;border:3px solid rgba(255,255,255,.85);display:grid;place-items:center;font-weight:900;font-variant-numeric:tabular-nums;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--lime) 55%,#fff),var(--lime) 65%);color:#1a2410;box-shadow:0 0 30px var(--lime),0 10px 30px rgba(0,0,0,.5);pointer-events:none;will-change:transform}
+.tema-navidad .flying-number{background:radial-gradient(circle at 35% 30%,#ef5b5f,#c3262c 70%);color:#fff4d6;box-shadow:0 0 30px rgba(245,200,90,.8),0 10px 30px rgba(0,0,0,.5)}
+
+/* Modo TV: pantalla completa para proyectar en la tele */
+.tv-hints{display:none}
+body.tv{overflow:hidden}
+body.tv .app-shell{max-width:none;height:100vh;padding:18px 30px 12px;display:flex;flex-direction:column}
+body.tv .topbar{margin-bottom:14px}
+body.tv :is(.local-label,#library-open,.bottom-bar,.search,#export,.history-footer>span,.board-legend){display:none}
+body.tv .game-layout{flex:1;min-height:0;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);gap:24px}
+body.tv :is(.stage,.history-panel){height:auto;min-height:0;max-height:none}
+body.tv .history-panel{padding:24px 26px 18px}
+body.tv .history-heading h2{font-size:clamp(26px,2.4vw,40px)}
+body.tv .history-heading h2 span{font-size:clamp(16px,1.4vw,22px);min-width:clamp(32px,2.6vw,46px);height:clamp(32px,2.6vw,46px)}
+body.tv .board{gap:clamp(5px,.55vw,10px);margin:14px 0 14px}
+body.tv .cell{font-size:clamp(14px,1.45vw,28px);border-radius:clamp(9px,.8vw,14px)}
+body.tv .history-list{flex:1;min-height:0;overflow:hidden;margin-top:0}
+body.tv .history-row:nth-child(n+4){display:none}
+body.tv .history-track strong{font-size:clamp(15px,1.2vw,20px)}
+body.tv .history-footer .button{min-height:clamp(48px,4.6vh,64px);font-size:clamp(15px,1.2vw,20px)}
+body.tv{--vin:clamp(130px,24vh,320px)}
+body.tv .stage-heading{padding:16px 24px 6px}
+body.tv .song-area{padding:0 28px 8px;min-height:0}
+body.tv .draw-note{display:none}
+body.tv .player-settings{margin-top:14px}
+body.tv .game-stats{padding:12px 0 14px}
+body.tv .disc-wrap{width:calc(var(--vin)*1.45);height:calc(var(--vin)*1.12);margin-bottom:12px}
+body.tv .vinyl{width:var(--vin);height:var(--vin)}
+body.tv .disc-label{width:calc(var(--vin)*.47);height:calc(var(--vin)*.47)}
+body.tv .disc-label strong{font-size:calc(var(--vin)*.2)}
+body.tv .disc-label span{font-size:calc(var(--vin)*.045)}
+body.tv .disc-label small{font-size:calc(var(--vin)*.03)}
+body.tv .orbit{inset:2% 16%}body.tv .orbit-two{inset:-5% 8%}
+body.tv #song-title{font-size:clamp(34px,4.2vw,80px);letter-spacing:-.03em;min-height:0;margin:10px 0 8px}
+body.tv .song-artist{font-size:clamp(16px,1.6vw,28px);margin-bottom:16px}
+body.tv .now-label{font-size:clamp(10px,.85vw,15px)}
+body.tv :is(.transport,.track-position,.player-settings){max-width:min(560px,90%)}
+body.tv .draw{font-size:clamp(17px,1.4vw,24px);min-height:clamp(52px,6vh,72px)}
+body.tv .pause-button{min-width:clamp(52px,6vh,72px);width:clamp(52px,6vh,72px);height:clamp(52px,6vh,72px)}
+body.tv .game-stats strong{font-size:clamp(26px,2.6vw,48px)}
+body.tv .game-stats span{font-size:clamp(9px,.75vw,13px)}
+body.tv .tv-hints{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 26px;color:#8a99b0;font-size:13px;padding-top:12px}
+.tv-hints span{display:inline-flex;align-items:center;gap:8px}
+.tv-hints kbd{font:inherit;font-size:12px;font-weight:800;color:#fff;background:var(--glass);border:1px solid var(--glass-line);border-bottom-width:3px;border-radius:7px;padding:2px 8px}
+
+@media(min-width:761px) and (max-height:850px){.board{margin:12px 0 10px;gap:4px}.cell{aspect-ratio:1.5;font-size:11px;border-radius:7px}.board-legend,.history-footer>span{display:none}.history-panel .history-list{min-height:60px;margin-top:10px}.history-panel .empty-state{min-height:60px;padding:8px}.history-panel .empty-icon{display:none}}
+@media(max-width:760px){.board{gap:4px}.cell{font-size:11px;border-radius:7px}.tv-button{display:none}}
+@media(prefers-reduced-motion:reduce){.beams i,.stage:after,.cell.now,.button.lime.draw.invite{animation:none!important}}
+
+/* ---------- Ediciones Nochevieja (negro, dorado y plata) y Reyes (azul real, morado y oro) ---------- */
+.tema-nochevieja{--bg:#0b0b14;--lime:#f3d38a;--accent2:#cfd8ea}
+.tema-reyes{--bg:#0e0b24;--lime:#f5c85a;--accent2:#8b5cf6}
+.tema-nochevieja .stage{background:radial-gradient(ellipse at 50% 25%,rgba(44,40,62,.94) 0%,rgba(24,22,36,.92) 42%,rgba(12,11,20,.94) 80%);border-color:#2f2b42}
+.tema-reyes .stage{background:radial-gradient(ellipse at 50% 25%,rgba(52,38,104,.94) 0%,rgba(31,23,70,.92) 42%,rgba(17,13,40,.94) 80%);border-color:#3b3070}
+.tema-nochevieja body.is-playing .stage,.tema-reyes body.is-playing .stage{border-color:#6b5a2a;box-shadow:0 0 80px -30px rgba(245,200,90,.5)}
+.tema-nochevieja .button.lime,.tema-reyes .button.lime,.tema-nochevieja .history-footer .button.dark,.tema-reyes .history-footer .button.dark,.tema-nochevieja .cell.now,.tema-reyes .cell.now{color:#3a2306}
+.tema-nochevieja .button.lime:hover,.tema-reyes .button.lime:hover{background:#ffdf8f}
+.tema-nochevieja .disc-label{background:radial-gradient(circle at 35% 30%,#fff0c2,#d4a640 72%);color:#2a1c04}
+.tema-reyes .disc-label{background:radial-gradient(circle at 35% 30%,#a78bfa,#5b21b6 72%);color:#fff4d6}
+.tema-nochevieja body.revealing #disc-number{color:#3a2306;text-shadow:0 0 14px rgba(255,255,255,.9)}
+.tema-reyes body.revealing #disc-number{color:#fff;text-shadow:0 0 14px rgba(255,220,140,.9)}
+.tema-nochevieja .disc-glow{background:radial-gradient(circle,rgba(243,211,138,.55),rgba(207,216,234,.18) 45%,transparent 68%)}
+.tema-reyes .disc-glow{background:radial-gradient(circle,rgba(245,200,90,.55),rgba(139,92,246,.22) 45%,transparent 68%)}
+.tema-nochevieja .tonearm .ta-head{fill:#e4e9f3;stroke:#9aa6bd}
+.tema-reyes .tonearm .ta-head{fill:#f5c85a;stroke:#c99a2e}
+.tema-nochevieja .reveal-ring,.tema-reyes .reveal-ring{border-color:#f5c85a}
+.tema-nochevieja .ambient i:nth-child(1){background:radial-gradient(circle,rgba(243,211,138,.16),transparent 62%)}
+.tema-nochevieja .ambient i:nth-child(2){background:radial-gradient(circle,rgba(207,216,234,.12),transparent 62%)}
+.tema-nochevieja .ambient i:nth-child(3){background:radial-gradient(circle,rgba(167,139,250,.1),transparent 62%)}
+.tema-reyes .ambient i:nth-child(1){background:radial-gradient(circle,rgba(139,92,246,.24),transparent 62%)}
+.tema-reyes .ambient i:nth-child(2){background:radial-gradient(circle,rgba(59,130,246,.18),transparent 62%)}
+.tema-reyes .ambient i:nth-child(3){background:radial-gradient(circle,rgba(245,200,90,.14),transparent 62%)}
+.tema-nochevieja .history-row.enter,.tema-reyes .history-row.enter{animation-name:row-in-gold}
+.tema-nochevieja .bingo-stamp{color:#a87a16}
+.tema-reyes .bingo-stamp{color:#6d28d9}
+.tema-nochevieja .flying-number{background:radial-gradient(circle at 35% 30%,#fff0c2,#d4a640 70%);color:#2a1c04;box-shadow:0 0 30px rgba(243,211,138,.9),0 10px 30px rgba(0,0,0,.5)}
+.tema-reyes .flying-number{background:radial-gradient(circle at 35% 30%,#a78bfa,#5b21b6 70%);color:#fff4d6;box-shadow:0 0 30px rgba(245,200,90,.8),0 10px 30px rgba(0,0,0,.5)}
+.tema-nochevieja .brand-word span,.tema-reyes .brand-word span{position:relative}
+.tema-nochevieja .brand-word span:before{content:'';position:absolute;left:2px;top:-27px;width:30px;height:34px;transform:rotate(-14deg);pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath d='M20 7 36 42H4Z' fill='%23f3d38a'/%3E%3Cpath d='M14.5 19 30 28M10.5 28 33 35' stroke='%23c9d4e6' stroke-width='3.2'/%3E%3Ccircle cx='20' cy='6' r='5' fill='%23fff'/%3E%3C/svg%3E")}
+.tema-reyes .brand-word span:before{content:'';position:absolute;left:-5px;top:-24px;width:42px;height:28px;transform:rotate(-10deg);pointer-events:none;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 42'%3E%3Cpath d='M6 36 3 9l15 12L32 3l14 18 15-12-3 27Z' fill='%23f5c85a'/%3E%3Crect x='6' y='32' width='52' height='8' rx='2' fill='%23d9a93a'/%3E%3Ccircle cx='32' cy='24' r='4' fill='%23e5484d'/%3E%3Ccircle cx='17' cy='27' r='3' fill='%238b5cf6'/%3E%3Ccircle cx='47' cy='27' r='3' fill='%233b82f6'/%3E%3C/svg%3E")}
+@media(max-width:760px){.tema-nochevieja .brand-word span:before{top:-22px;width:24px;height:27px}.tema-reyes .brand-word span:before{top:-20px;width:34px;height:23px}}
+.tema-nochevieja .disc-label small{font-size:5.4px;letter-spacing:.3px}
+
+/* Enlace a la sala de juegos */
+.games-link{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:13px;color:#dfe6f2;padding:9px 14px;border-radius:12px;border:1px solid var(--glass-line);background:var(--glass);backdrop-filter:blur(10px)}
+.games-link svg{width:17px;height:17px}
+.games-link:hover{background:rgba(255,255,255,.12);color:var(--lime)}
+.games-bottom{display:none;text-decoration:none}
+@media(max-width:760px){.topbar{flex-wrap:wrap;row-gap:12px}.top-actions{margin-left:auto}.top-actions .games-link{display:none}.games-bottom{display:inline-flex;color:var(--lime)}}
+
+/* Melodías incluidas: interruptor y etiqueta en la biblioteca (fondo claro) */
+.melody-toggle{color:#4d5a70;font-size:14px;line-height:1.5;align-items:flex-start;background:#eef2f8;border:1px solid #dde4ee;border-radius:12px;padding:12px 14px;margin:0 0 14px}
+.melody-toggle strong{color:var(--ink)}
+.melody-toggle .switch{margin-top:2px;flex-shrink:0}
+.melody-toggle input:not(:checked)+.switch{background:#c9d1de;border-color:#aab4c4}
+.melody-tag{color:#5a6a86}
+.library-toolbar .remove-all{color:#5f6b7f;font-size:13px;margin-left:auto}
+.library-toolbar .remove-all:hover{color:#ad483d}
