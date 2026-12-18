@@ -143,3 +143,28 @@ main{max-width:640px;margin:0 auto;padding:6px 16px 36px}
 .final-llista li.no{opacity:.7}
 .final .veure{margin-top:4px}
 @media (prefers-reduced-motion:reduce){.joc.passa{animation:none}.punts i{transition:none}}
+
+/* Prova «On són?» */
+.buscats{list-style:none;margin:14px 0 4px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.buscats li{position:relative;display:grid;justify-items:center;align-content:start;gap:5px;padding:7px 3px 8px;border-radius:14px;background:var(--panell);border:1px solid var(--vora);text-align:center;font-size:.72rem;font-weight:800;line-height:1.15;color:var(--suau);overflow-wrap:anywhere;hyphens:auto;transition:background .3s,border-color .3s,color .3s}
+.buscats .icona{display:block;width:44px;height:56px;padding:2px;border-radius:10px;background:#dcecf5}
+.buscats li.trobat{background:rgba(69,212,131,.15);border-color:var(--verd);color:#c8f6da}
+.buscats li.trobat .icona{box-shadow:0 0 0 2px var(--verd)}
+.buscats li.trobat::after{content:'✓';position:absolute;top:3px;right:4px;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--verd);color:#06210f;font-size:.8rem;font-weight:900}
+.zoom{display:flex;gap:8px;margin:14px 0 8px}
+.zoom button{flex:1;border:1px solid var(--vora);border-radius:14px;padding:11px 12px;background:var(--panell2);color:var(--tinta);font-weight:800;font-size:1rem}
+.zoom button:disabled{opacity:.4;cursor:default}
+.zoom button:not(:disabled):active{transform:translateY(1px)}
+.escena{overflow:auto;max-height:75vh;max-height:75dvh;border-radius:16px;border:3px solid #e8f2f8;background:#dcecf5;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.escena svg{display:block;width:100%;height:auto}
+.escena .t{cursor:pointer}
+.marques circle{fill:none;transform-box:fill-box;transform-origin:center}
+.marques .halo{stroke:#fff;stroke-width:17;stroke-opacity:.85}
+.marques .cercle{stroke:#d7263d;stroke-width:9;stroke-linecap:round;stroke-dasharray:380;stroke-dashoffset:380;animation:encercla .5s ease-out forwards}
+.marques .halo:not(.ja){animation:apareix .5s ease-out}
+.marques .ja{animation:none;stroke-dashoffset:0}
+.marques .falla{stroke:#d7263d;stroke-width:5;opacity:0;animation:falla .6s ease-out}
+@keyframes encercla{to{stroke-dashoffset:0}}
+@keyframes apareix{from{opacity:0;transform:scale(.6)}}
+@keyframes falla{from{opacity:.9;transform:scale(.5)}to{opacity:0;transform:scale(1.5)}}
+@media (prefers-reduced-motion:reduce){.marques circle{animation:none!important}.marques .cercle{stroke-dashoffset:0}.buscats li{transition:none}}

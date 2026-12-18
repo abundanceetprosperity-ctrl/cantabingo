@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101725"><title>Prova 3 · On són? · Gimcana de Nadal</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Gimcana de Nadal de Cantabingo. Prova 3: trobeu els 8 personatges de Nadal amagats en un dibuix.">
+  <link rel="icon" href="../../web/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../gimcana.css">
+</head>
+<body>
+<div class="neu" aria-hidden="true"></div>
+<header class="capcalera">
+  <a class="tornar" href="../">‹ Totes les proves</a>
+  <p class="etiqueta">Gimcana de Nadal · Prova 3</p>
+  <h1>On <span>són?</span></h1>
+  <p class="sub">Toqueu els 8 personatges amagats</p>
+</header>
+<div class="progres" aria-live="polite"><span id="comptador">Trobats: 0 de 8</span><span class="estrelles" id="estrelles" aria-hidden="true"></span></div>
+<main>
+  <p class="instruccions">Busqueu aquests personatges al dibuix i toqueu-los quan els trobeu. Podeu ampliar el dibuix i moure-us-hi amb el dit.</p>
+  <noscript><p class="avis">Per fer aquesta prova cal activar el JavaScript del navegador.</p></noscript>
+  <ul class="buscats" id="buscats" aria-label="Personatges que cal trobar"></ul>
+  <div class="zoom">
+    <button type="button" id="reduir" aria-label="Reduir el dibuix">− Reduir</button>
+    <button type="button" id="ampliar" aria-label="Ampliar el dibuix">+ Ampliar</button>
+  </div>
+  <div class="escena" id="escena"></div>
+  <section class="final" id="final" hidden>
+    <p class="final-icona" aria-hidden="true">🎅</p>
+    <h2>Els heu trobat tots!</h2>
+    <p>Heu trobat els 8 personatges de Nadal.</p>
+    <p>Ensenyeu aquesta pantalla al mestre o la mestra.</p>
+  </section>
+  <p class="peu"><button type="button" class="reiniciar" id="reiniciar">Tornar a començar</button></p>
+</main>
+<p class="marca-peu">CANTA<span>BINGO</span></p>
+<script src="dades.js"></script>
+<script src="../festa.js"></script>
+<script src="../on-son.js"></script>
+</body>
+</html>
