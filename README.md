@@ -18,6 +18,18 @@ Bingo musical que funciona en el navegador. Sortea canciones sin repetir y encie
 
 Se cambia de edición con el selector de la barra de abajo. Cada edición guarda sus canciones y su partida por separado.
 
+## Gimcana de Nadal
+
+Actividades para que el alumnado las haga con el móvil, en catalán, con el contenido que ha preparado la escuela. Se entra desde **Gimcana de Nadal**, en la barra de abajo del bingo, o escaneando su código QR.
+
+- `gimcana/`: la portada, con la lista de pruebas. Marca las que ya se han superado en ese móvil.
+- `gimcana/prova-2/`: **Prova 2 · Qui soc?**, 8 adivinanzas de personajes de Navidad. Acepta la respuesta sin acentos, sin mayúsculas y con o sin artículo («el Tió», «tio de nadal»), y también algunas variantes («Papa Noel», «reno»). Cada adivinanza tiene una pista. Al acertar las 8 sale «Prova superada!» para enseñárselo al docente.
+- `gimcana/qr/`: la hoja de códigos QR para imprimir y colgar en la escuela. Abre esa página y pulsa **Imprimir els codis**.
+
+Lo que acierta cada alumno se guarda solo en su móvil (clave `cantabingo-gimcana-prova-2`), así que no se pierde si cierra la página. **Tornar a començar** lo borra.
+
+**Añadir una prueba de adivinanzas:** copia la carpeta `gimcana/prova-2/` con otro número, cambia el número en su `index.html` y escribe las adivinanzas en su `dades.js` (texto, pista, respuesta y respuestas aceptadas, en minúsculas y sin acentos ni artículo). Después añade su tarjeta en `gimcana/index.html` y su QR en `gimcana/qr/`. El QR se genera, por ejemplo, con `segno` de Python: `segno.make(url, error='m').save('gimcana/img/qr-prova-N.svg', border=4, omitsize=True)`.
+
 ## Privacidad
 
 - Los audios y las partidas se guardan solo en el navegador de ese ordenador. No se suben a internet.
@@ -41,3 +53,4 @@ Cantabingo no incluye los audios de la lista clásica: cada centro añade los su
 - `web/espectaculo.js`, `web/style.css` y `web/navegador.css`: animaciones y aspecto.
 - `web/cartones-core.js`: lee los códigos de los cartones.
 - `catalog.json` y `catalogos/`: las listas de canciones.
+- `gimcana/`: la gimcana de Navidad. `gimcana.css` es su aspecto, `endevinalles.js` corrige las adivinanzas y `comu.js` sirve a la portada y a la hoja de QR.

@@ -1,0 +1,110 @@
+/* Gimcana de Nadal de Cantabingo: proves per fer amb el mòbil i full de codis QR per imprimir. */
+:root{color-scheme:dark;--fons:#101725;--panell:#192335;--panell2:#222f47;--vora:#2d3b56;--tinta:#f4f6fb;--suau:#a3aec2;--llima:#cbf36b;--or:#f2c25b;--vermell:#ff8a8e;--verd:#45d483;--font:'Avenir Next',Avenir,'Segoe UI',system-ui,-apple-system,sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;background:radial-gradient(120% 60% at 50% -10%,#1f3a4a 0,rgba(31,58,74,0) 60%),radial-gradient(80% 50% at 100% 100%,rgba(229,72,77,.16),transparent 70%),var(--fons);color:var(--tinta);font-family:var(--font);line-height:1.45}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--llima);outline-offset:3px}
+.neu{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;background-image:radial-gradient(2px 2px at 12% 18%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 72% 9%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 88% 36%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 34% 52%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 58% 74%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 8% 82%,#fff 50%,transparent 51%),radial-gradient(1.5px 1.5px at 46% 28%,#fff 50%,transparent 51%),radial-gradient(2px 2px at 94% 88%,#fff 50%,transparent 51%);background-size:420px 420px;animation:neva 40s linear infinite}
+@keyframes neva{to{background-position:0 420px}}
+
+/* Capçalera */
+.capcalera{position:relative;text-align:center;padding:22px 18px 20px;max-width:680px;margin:0 auto}
+.tornar{display:block;width:max-content;max-width:100%;margin-inline:auto;color:var(--suau);text-decoration:none;font-weight:700;font-size:.92rem;padding:6px 10px;border-radius:999px;margin-bottom:10px}
+.tornar:hover{color:var(--tinta);background:rgba(255,255,255,.06)}
+.etiqueta{display:inline-block;margin:0;padding:5px 12px;border-radius:999px;background:rgba(242,194,91,.14);border:1px solid rgba(242,194,91,.45);color:var(--or);font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(2.2rem,10vw,3.3rem);line-height:1.02;margin:.28em 0 .18em;letter-spacing:-.02em}
+h1 span{color:var(--llima)}
+.sub{margin:0;color:var(--suau);font-size:1.05rem}
+
+/* Comptador fix a dalt */
+.progres{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 12px;padding:11px max(16px,calc(50% - 304px));background:rgba(16,23,37,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-block:1px solid var(--vora);font-weight:800}
+#comptador{white-space:nowrap}
+.estrelles{display:flex;gap:2px;font-size:.95rem;color:#3a4763}
+.estrelles i{font-style:normal;transition:color .3s,transform .3s}
+.estrelles i.on{color:var(--or);transform:scale(1.12)}
+.superada #comptador{color:var(--verd)}
+
+main{max-width:640px;margin:0 auto;padding:6px 16px 36px}
+.instruccions{color:var(--suau);margin:16px 2px 4px}
+
+/* Endevinalles */
+.endevinalla{background:var(--panell);border:1px solid var(--vora);border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 18px 40px -28px rgba(0,0,0,.9);transition:border-color .3s,background .3s}
+.cap{display:flex;align-items:center;gap:10px;color:var(--or);font-size:.8rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.num{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panell2);color:var(--tinta);font-size:.95rem;letter-spacing:0}
+.estat{margin-left:auto;color:var(--verd);font-size:1.2rem}
+.text{white-space:pre-line;font-size:1.13rem;line-height:1.5;margin:12px 0 14px}
+.fila{display:flex;gap:8px}
+.fila input{flex:1;min-width:0;font:inherit;font-size:1.05rem;padding:13px 14px;border-radius:14px;border:2px solid var(--vora);background:#0d1421;color:var(--tinta)}
+.fila input::placeholder{color:#6b7891}
+.fila input:focus{outline:none;border-color:var(--llima)}
+.comprovar{flex:none;border:0;border-radius:14px;padding:13px 16px;background:var(--llima);color:#14200a;font-weight:800}
+.comprovar:active{transform:translateY(1px)}
+.pista{display:inline-block;margin-top:10px;padding:6px 0;border:0;background:none;color:var(--suau);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.pista:hover{color:var(--tinta)}
+.pista-text{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:rgba(242,194,91,.1);border-left:3px solid var(--or);color:#f7e3b4}
+.msg{min-height:1.4em;margin:10px 0 0;font-weight:800}
+.msg:empty{min-height:0;margin:0}
+.malament .msg{color:var(--vermell)}
+.malament .fila{animation:sacseja .4s}
+@keyframes sacseja{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.feta{border-color:rgba(69,212,131,.65);background:linear-gradient(180deg,rgba(69,212,131,.13),var(--panell) 70%)}
+.feta .fila input{border-color:var(--verd);color:#c8f6da;font-weight:800;background:rgba(69,212,131,.08)}
+.feta .comprovar,.feta .pista{display:none}
+.feta .msg{color:var(--verd)}
+
+/* Final */
+.final{text-align:center;margin:20px 0;padding:26px 20px;border-radius:22px;background:linear-gradient(135deg,#1c6a45,#13452f);border:2px solid var(--verd);box-shadow:0 20px 50px -24px rgba(69,212,131,.6)}
+.final-icona{font-size:2.6rem;margin:0}
+.final h2{font-size:clamp(1.8rem,8vw,2.4rem);margin:.15em 0}
+.final p{margin:.3em 0}
+.peu{text-align:center;margin-top:26px}
+.reiniciar{border:1px solid var(--vora);border-radius:999px;padding:10px 18px;background:var(--panell);color:var(--suau);font-weight:700}
+.reiniciar:hover{color:var(--tinta)}
+.avis{background:var(--panell);border-radius:14px;padding:14px}
+.marca-peu{text-align:center;color:#5d6a82;font-size:.8rem;font-weight:800;letter-spacing:.14em;padding:0 16px 28px}
+.marca-peu span{color:var(--llima)}
+
+/* Confeti en acabar */
+.confeti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.confeti i{position:absolute;top:-20px;left:var(--x);width:9px;height:14px;border-radius:2px;background:var(--c);animation:cau var(--t) cubic-bezier(.3,.6,.6,1) var(--d) forwards;transform:rotate(var(--r))}
+@keyframes cau{to{transform:translateY(110vh) rotate(calc(var(--r) + 540deg))}}
+
+/* Portada de la gimcana */
+.proves{display:grid;gap:12px;margin:18px 0}
+.prova-targeta{display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--panell);border:1px solid var(--vora);text-decoration:none;transition:transform .2s,border-color .2s}
+.prova-targeta:hover{transform:translateY(-2px);border-color:var(--llima)}
+.prova-num{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,#e5484d,#a51e2a);font-size:1.4rem;font-weight:900}
+.prova-text{flex:1;min-width:0;display:grid;gap:2px;justify-items:start}
+.prova-text b{font-size:1.15rem}
+.prova-text small{color:var(--suau);font-size:.92rem}
+.prova-fletxa{flex:none;color:var(--suau);font-size:1.8rem;line-height:1}
+.prova-estat{margin-top:6px;font-size:.8rem;font-weight:800;padding:4px 10px;border-radius:999px;background:var(--panell2);color:var(--suau)}
+.prova-estat.feta{background:rgba(69,212,131,.15);color:var(--verd)}
+.docents{margin-top:26px;padding:16px;border-radius:16px;border:1px dashed var(--vora);color:var(--suau);text-align:center}
+.docents a{color:var(--llima);font-weight:800}
+
+/* Full de codis QR */
+.fulla-qr{background:#eef1f6;color:#141b2b}
+.fulla-qr .capcalera{color:#141b2b}
+.fulla-qr .sub{color:#4a566c}
+.fulla-qr .tornar{color:#4a566c}
+.imprimir{border:0;border-radius:14px;padding:13px 22px;background:#141b2b;color:#fff;font-weight:800;margin-top:14px}
+.qr-fulla{display:grid;gap:18px;max-width:760px}
+.qr-targeta{background:#fff;color:#111;border-radius:18px;padding:24px 16px;text-align:center;border:2px dashed #b8c0ce;break-inside:avoid;page-break-inside:avoid}
+.qr-etiqueta{margin:0;font-size:.85rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#a51e2a}
+.qr-targeta h2{font-size:clamp(1.6rem,7vw,2.2rem);margin:.15em 0 .4em}
+.qr-targeta img{width:min(100%,300px);height:auto;display:block;margin:0 auto}
+.qr-url{font-size:.8rem;color:#555;word-break:break-all;margin:12px 0 4px}
+.qr-ajuda{margin:4px 0 0;font-weight:700}
+@media print{
+  @page{margin:14mm}
+  .no-imprimir,.neu{display:none!important}
+  body,.fulla-qr{background:#fff}
+  main{padding:0;max-width:none}
+  .qr-targeta{border:2px dashed #999;margin:0 0 10mm;padding:12mm 8mm}
+  .qr-targeta img{width:110mm}
+  .qr-targeta h2{font-size:28pt}
+}
+@media (prefers-reduced-motion:reduce){.neu,.malament .fila,.confeti i{animation:none}.prova-targeta,.estrelles i{transition:none}}
