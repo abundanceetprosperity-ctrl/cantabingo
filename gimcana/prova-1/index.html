@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101725"><title>Prova 1 · Tarareja i endevina · Gimcana de Nadal</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Gimcana de Nadal de Cantabingo. Prova 1: taral·legeu nadales en català, castellà i anglès i endevineu-ne el títol.">
+  <link rel="icon" href="../../web/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../gimcana.css">
+</head>
+<body>
+<div class="neu" aria-hidden="true"></div>
+<header class="capcalera">
+  <a class="tornar" href="../">‹ Totes les proves</a>
+  <p class="etiqueta">Gimcana de Nadal · Prova 1</p>
+  <h1>Tarareja i <span>endevina</span></h1>
+  <p class="sub">Només qui taral·leja mira la pantalla</p>
+</header>
+<div class="progres" aria-live="polite"><span id="comptador">Cançó 1 de 12 · Encerts: 0</span><span class="punts" id="punts" aria-hidden="true"></span></div>
+<main>
+  <p class="instruccions">Taral·leja sense dir cap paraula. L'equip ha d'endevinar el títol.</p>
+  <noscript><p class="avis">Per fer aquesta prova cal activar el JavaScript del navegador.</p></noscript>
+  <section class="joc" id="joc" aria-live="polite">
+    <div class="joc-cap"><span id="num">Cançó 1 de 12</span><span class="idioma" id="idioma"></span></div>
+    <p class="canco amagada" id="canco">?</p>
+    <button type="button" class="veure" id="veure">Veure la cançó</button>
+    <div class="resposta" id="resposta" hidden>
+      <button type="button" class="encertada" id="encertada">Encertada</button>
+      <button type="button" class="passem" id="passem">Passem</button>
+    </div>
+  </section>
+  <section class="final" id="final" hidden>
+    <p class="final-icona" aria-hidden="true">🎶</p>
+    <h2>Prova acabada</h2>
+    <p class="final-punts" id="final-punts"></p>
+    <p>Ensenyeu aquesta pantalla al mestre o la mestra.</p>
+    <ul class="final-llista" id="final-llista"></ul>
+    <button type="button" class="veure" id="tornar-final">Tornar a començar</button>
+  </section>
+  <p class="peu"><button type="button" class="reiniciar" id="reiniciar">Tornar a començar</button></p>
+</main>
+<p class="marca-peu">CANTA<span>BINGO</span></p>
+<script src="dades.js"></script>
+<script src="../festa.js"></script>
+<script src="../cancons.js"></script>
+</body>
+</html>

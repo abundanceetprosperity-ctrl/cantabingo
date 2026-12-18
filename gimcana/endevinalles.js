@@ -17,27 +17,13 @@
   const comptador = document.getElementById('comptador'), estrelles = document.getElementById('estrelles'), final = document.getElementById('final');
   for (let i = 0; i < total; i++) { const s = document.createElement('i'); s.textContent = '★'; estrelles.appendChild(s); }
 
-  function confeti() {
-    if (quiet) return;
-    const capa = document.createElement('div'); capa.className = 'confeti'; capa.setAttribute('aria-hidden', 'true');
-    const colors = ['#cbf36b', '#f2c25b', '#e5484d', '#45d483', '#ffffff', '#7fb2ff'];
-    for (let i = 0; i < 70; i++) {
-      const c = document.createElement('i');
-      c.style.setProperty('--x', Math.random() * 100 + '%'); c.style.setProperty('--c', colors[i % colors.length]);
-      c.style.setProperty('--t', (2.2 + Math.random() * 1.8).toFixed(2) + 's'); c.style.setProperty('--d', (Math.random() * 0.6).toFixed(2) + 's');
-      c.style.setProperty('--r', Math.round(Math.random() * 360) + 'deg');
-      capa.appendChild(c);
-    }
-    document.body.appendChild(capa); setTimeout(() => capa.remove(), 5000);
-  }
-
   function marcador(celebra) {
     const n = fetes.size, acabada = n === total;
     comptador.textContent = acabada ? `Prova superada! ${n} de ${total}` : `Encertades: ${n} de ${total}`;
     [...estrelles.children].forEach((s, i) => s.classList.toggle('on', i < n));
     document.body.classList.toggle('superada', acabada);
     final.hidden = !acabada;
-    if (acabada && celebra) { confeti(); final.scrollIntoView({behavior: quiet ? 'auto' : 'smooth', block: 'center'}); }
+    if (acabada && celebra) { if (window.gimcanaConfeti) gimcanaConfeti(); final.scrollIntoView({behavior: quiet ? 'auto' : 'smooth', block: 'center'}); }
   }
 
   function encerta(form, e, k, celebra) {
