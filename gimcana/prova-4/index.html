@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101725"><title>Prova 4 · Dites de Nadal · Gimcana de Nadal</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="description" content="Gimcana de Nadal de Cantabingo. Prova 4: completeu vuit dites populars catalanes de Nadal i de l'hivern.">
+  <link rel="icon" href="../../web/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="../gimcana.css">
+</head>
+<body>
+<div class="neu" aria-hidden="true"></div>
+<header class="capcalera">
+  <a class="tornar" href="../">‹ Totes les proves</a>
+  <p class="etiqueta">Gimcana de Nadal · Prova 4</p>
+  <h1>Dites de <span>Nadal</span></h1>
+  <p class="sub">8 dites populars catalanes per completar</p>
+</header>
+<div class="progres" aria-live="polite"><span id="comptador">Encertades: 0 de 8</span><span class="estrelles" id="estrelles" aria-hidden="true"></span></div>
+<main>
+  <p class="instruccions">Llegiu com comença cada dita i trieu com acaba. Quan l'encerteu, descobrireu què vol dir.</p>
+  <noscript><p class="avis">Per fer aquesta prova cal activar el JavaScript del navegador.</p></noscript>
+  <div id="llista"></div>
+  <section class="final" id="final" hidden>
+    <p class="final-icona" aria-hidden="true">💬</p>
+    <h2>Prova superada!</h2>
+    <p>Heu completat les 8 dites de Nadal.</p>
+    <p class="final-repte">Últim repte: trieu la vostra dita preferida i expliqueu al mestre o la mestra què vol dir, amb les vostres paraules.</p>
+  </section>
+  <p class="peu"><button type="button" class="reiniciar" id="reiniciar">Tornar a començar</button></p>
+</main>
+<p class="marca-peu">CANTA<span>BINGO</span></p>
+<script src="dades.js"></script>
+<script src="../festa.js"></script>
+<script src="../dites.js"></script>
+</body>
+</html>
